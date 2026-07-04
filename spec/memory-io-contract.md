@@ -1,6 +1,6 @@
 # Memory I/O Contract
 
-Status: Draft v0.1 (public edition)
+Status: Draft v0.2 (public edition)
 
 This document fixes the contract that manda enforces. It is deliberately
 independent of any storage mechanism: graph databases, vector stores, and
@@ -116,6 +116,9 @@ A conforming gateway SHOULD:
 
 - preserve provenance on candidates and carry it into committed records
 - treat malformed mandate records as absent rather than permissive
+- verify principal-side origins interactively where the client protocol
+  allows (e.g. MCP elicitation), record whether verification happened,
+  and re-validate authority after any approval wait
 
 ## 8. What this contract does not cover
 
