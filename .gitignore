@@ -1,0 +1,6 @@
+/target
+.manda/
+*.swp
+CLAUDE.md
+AGENTS.md
+.claude/
