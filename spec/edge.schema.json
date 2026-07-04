@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/baba-yu/manda/spec/edge.schema.json",
+  "title": "Edge",
+  "description": "A typed, append-only connection between two records, possibly across scopes. Edges are never edited or deleted; a mistaken edge is superseded by a new edge.",
+  "type": "object",
+  "required": ["id", "ts", "author", "from", "to", "kind"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier for this edge."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the edge was appended."
+    },
+    "author": {
+      "type": "string",
+      "enum": ["principal", "agent"],
+      "description": "Who asserted the connection. Agent-authored edges are hypotheses and must be dismissable; principal-authored edges are commitments."
+    },
+    "from": {
+      "type": "string",
+      "description": "Identifier of the source record."
+    },
+    "to": {
+      "type": "string",
+      "description": "Identifier of the target record."
+    },
+    "to_label": {
+      "type": "string",
+      "description": "Human-readable label of the target at the time of writing, so the edge stays legible even if the target store is unavailable."
+    },
+    "kind": {
+      "type": "string",
+      "description": "Relation type, e.g. informed_by, produced, supersedes, contradicts."
+    },
+    "note": {
+      "type": "string",
+      "description": "Optional free-text annotation."
+    }
+  },
+  "additionalProperties": false
+}
